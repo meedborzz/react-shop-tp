@@ -112,7 +112,7 @@ et `src/components/ProductList/ProductList.jsx`
 
 Expliquer en 2-3 phrases. Pourquoi pose-t-il problème quand l'arbre de composants est profond ?
 
-<!-- RÉPONSE Q2.1 -->
+Le "props drilling" est une pratique consistant à faire passer des données d'un composant parent à un composant enfant situé très bas dans l'arborescence, en passant par plusieurs niveaux de composants intermédiaires qui n'ont pas besoin de ces données. Cela pose problème car cela rend le code difficile à maintenir, augmente le couplage entre les composants et complique la réutilisation des composants intermédiaires "pollués" par des props inutiles pour eux.
 
 ---
 
@@ -121,8 +121,13 @@ Expliquer en 2-3 phrases. Pourquoi pose-t-il problème quand l'arbre de composan
 Coller ici la partie JSX du `.map()` dans `ProductList`.
 
 ```jsx
-// RÉPONSE Q2.2 — votre map ici
-
+<div className="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+  {products.map(product => (
+    <div key={product.id} className="col">
+      <ProductCard product={product} onAddToCart={addToCart} />
+    </div>
+  ))}
+</div>
 ```
 
 ---
