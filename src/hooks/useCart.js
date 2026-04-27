@@ -44,14 +44,49 @@ const STORAGE_KEY = 'react-shop-cart'
  * =============================================================
  */
 export function useCart() {
-  // TODO
+  const [cart, setCart] = useState(() => {
+    const savedCart = localStorage.getItem(STORAGE_KEY)
+    return savedCart ? JSON.parse(savedCart) : []
+  })
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart))
+  }, [cart])
+
+  const addToCart = useCallback((product) => {
+    setCart((prevCart) => {
+      const existingItem = prevCart.find((item) => item.id === product.id)
+      if (existingItem) {
+        return prevCart.map((item) =>
+          item.id === product.id ? { ...item, qty: item.qty + 1 } : item
+        )
+      }
+      return [...prevCart, { ...product, qty: 1 }]
+    })
+  }, [])
+
+  const removeFromCart = useCallback((id) => {
+    setCart((prevCart) => prevCart.filter((item) => item.id !== id))
+  }, [])
+
+  const clearCart = useCallback(() => {
+    setCart([])
+  }, [])
+
+  const cartCount = useMemo(() => {
+    return cart.reduce((acc, item) => acc + item.qty, 0)
+  }, [cart])
+
+  const cartTotal = useMemo(() => {
+    return cart.reduce((acc, item) => acc + item.price * item.qty, 0)
+  }, [cart])
 
   return {
-    cart: [],
-    addToCart: () => {},
-    removeFromCart: () => {},
-    clearCart: () => {},
-    cartCount: 0,
-    cartTotal: 0,
+    cart,
+    addToCart,
+    removeFromCart,
+    clearCart,
+    cartCount,
+    cartTotal,
   }
 }

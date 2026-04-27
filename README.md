@@ -300,7 +300,7 @@ Puis brancher `useCart()` dans `CartContext.jsx`.
 Quel problème survient si ces fonctions sont recréées à chaque rendu ?
 En quoi cela est-il particulièrement problématique quand elles sont passées via un contexte ?
 
-<!-- RÉPONSE Q5.1 -->
+L'utilisation de `useCallback` permet de mémoriser les fonctions afin qu'elles ne soient pas recréées à chaque rendu du composant `CartProvider`. Si ces fonctions étaient recréées à chaque fois, tous les composants consommant le contexte (via `useContext`) subiraient un nouveau rendu inutile, même si le contenu du panier n'a pas changé, car l'objet passé à `value` du Provider serait considéré comme nouveau.
 
 ---
 
@@ -308,7 +308,7 @@ En quoi cela est-il particulièrement problématique quand elles sont passées v
 
 Quelle est la différence entre `useMemo` et `useCallback` ?
 
-<!-- RÉPONSE Q5.2 -->
+`useMemo` est utilisé pour mémoriser le *résultat* d'un calcul (comme la somme des quantités ou le prix total), tandis que `useCallback` mémorise la *fonction* elle-même. Cela évite de recalculer ces valeurs à chaque rendu si le panier (`cart`) n'a pas été modifié, optimisant ainsi les performances.
 
 ---
 
@@ -318,8 +318,17 @@ Attention : si le produit est déjà dans le panier, incrémenter la quantité p
 que d'ajouter un doublon.
 
 ```js
-// RÉPONSE Q5.3 — addToCart avec useCallback
-
+const addToCart = useCallback((product) => {
+  setCart((prevCart) => {
+    const existingItem = prevCart.find((item) => item.id === product.id)
+    if (existingItem) {
+      return prevCart.map((item) =>
+        item.id === product.id ? { ...item, qty: item.qty + 1 } : item
+      )
+    }
+    return [...prevCart, { ...product, qty: 1 }]
+  })
+}, [])
 ```
 
 ---
