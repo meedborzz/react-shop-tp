@@ -360,15 +360,14 @@ Joindre une capture de l'onglet Application > localStorage dans les DevTools.
 Tracer le chemin qu'aurait dû suivre `addToCart` sans contexte (de `App` jusqu'à `ProductCard`).
 Comparer avec le chemin avec `useContext`.
 
-<!-- RÉPONSE Q6.1 -->
+Sans contexte, la fonction `addToCart` aurait dû transiter ainsi : `App` -> `ProductList` -> `ProductCard`. Avec `useContext`, `App` (via `CartProvider`) rend la fonction disponible globalement, et `ProductList` peut la récupérer directement sans avoir à la recevoir comme prop de `App`, simplifiant ainsi le flux de données.
 
 ---
 
 ### Q6.2 — Montrer l'appel à `useCartContext()` dans `CartModal`
 
 ```jsx
-// RÉPONSE Q6.2 — destructuration depuis useCartContext()
-
+const { cart, removeFromCart, clearCart, cartTotal } = useCartContext()
 ```
 
 ---
@@ -378,8 +377,16 @@ Comparer avec le chemin avec `useContext`.
 Coller ici le JSX d'un `<li>` de la liste, avec le titre, la quantité, le prix et le bouton supprimer.
 
 ```jsx
-// RÉPONSE Q6.3 — JSX d'un article du panier
-
+<li key={item.id} className="list-group-item d-flex justify-content-between align-items-center">
+  <div>
+    <span className="fw-semibold">{item.title}</span>
+    <br />
+    <small className="text-muted">Qté : {item.qty} × {item.price.toFixed(2)} $</small>
+  </div>
+  <button className="btn btn-sm btn-outline-danger" onClick={() => removeFromCart(item.id)}>
+    <i className="bi bi-trash"></i>
+  </button>
+</li>
 ```
 
 ---
