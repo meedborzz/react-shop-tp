@@ -234,7 +234,7 @@ Passer `debouncedQuery` (et non `searchQuery`) à `ProductList`.
 
 Décrire ce qui se passerait sans debounce quand l'utilisateur tape rapidement.
 
-<!-- RÉPONSE Q4.1 -->
+Le "debounce" est une technique qui consiste à retarder l'exécution d'une fonction jusqu'à ce qu'un certain délai se soit écoulé sans nouvel appel. Dans ce TP, il est utile pour limiter le nombre d'appels à l'API lors d'une recherche. Sans debounce, chaque lettre tapée par l'utilisateur déclencherait une requête réseau immédiate, ce qui surchargerait le serveur inutilement et pourrait ralentir l'application.
 
 ---
 
@@ -242,15 +242,28 @@ Décrire ce qui se passerait sans debounce quand l'utilisateur tape rapidement.
 
 Expliquer pourquoi `return () => clearTimeout(timer)` est indispensable dans ce cas précis.
 
-<!-- RÉPONSE Q4.2 -->
+La fonction de nettoyage permet d'annuler le timer (`clearTimeout`) créé lors du rendu précédent si une nouvelle valeur est reçue avant la fin du délai. Sans ce nettoyage, les timers s'accumuleraient et toutes les requêtes finiraient par être envoyées avec un décalage, rendant le debounce inefficace.
 
 ---
 
 ### Q4.3 — Montrer votre implémentation complète de `useDebounce`
 
 ```js
-// RÉPONSE Q4.3 — useDebounce complet
+export function useDebounce(value, delay) {
+  const [debouncedValue, setDebouncedValue] = useState(value)
 
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedValue(value)
+    }, delay)
+
+    return () => {
+      clearTimeout(handler)
+    }
+  }, [value, delay])
+
+  return debouncedValue
+}
 ```
 
 ---
