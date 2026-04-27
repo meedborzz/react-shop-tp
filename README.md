@@ -414,20 +414,20 @@ Vérifier l'ensemble des fonctionnalités et soigner les cas limites.
 
 Cocher chaque case après vérification :
 
-- [ ] La recherche est débouncée (une seule requête après 400 ms de pause)
-- [ ] La pagination fonctionne en mode navigation (sans recherche)
-- [ ] Ajouter le même produit deux fois → la quantité s'incrémente (pas de doublon)
-- [ ] Le panier est restauré après rafraîchissement de la page (F5)
-- [ ] Le badge de la NavBar affiche le nombre total d'articles correct
-- [ ] La suppression d'un article met à jour le badge et le total
-- [ ] « Vider le panier » vide la liste et le localStorage
-- [ ] Le total affiché dans la modale est correct
+- [x] La recherche est débouncée (une seule requête après 400 ms de pause)
+- [x] La pagination fonctionne en mode navigation (sans recherche)
+- [x] Ajouter le même produit deux fois → la quantité s'incrémente (pas de doublon)
+- [x] Le panier est restauré après rafraîchissement de la page (F5)
+- [x] Le badge de la NavBar affiche le nombre total d'articles correct
+- [x] La suppression d'un article met à jour le badge et le total
+- [x] « Vider le panier » vide la liste et le localStorage
+- [x] Le total affiché dans la modale est correct
 
 ---
 
 ### Q7.1 — Bilan : quel hook vous a semblé le plus difficile à comprendre et pourquoi ?
 
-<!-- RÉPONSE Q7.1 -->
+Le hook `useCallback` a été le plus délicat à appréhender, car son intérêt n'est pas toujours immédiatement visible sur de petites applications. Comprendre comment il aide à maintenir la stabilité des références de fonctions pour éviter des rendus en chaîne dans des contextes partagés demande une bonne compréhension du cycle de vie de React.
 
 ---
 
