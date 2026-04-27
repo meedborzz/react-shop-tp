@@ -62,7 +62,7 @@ les callbacks `onSearchChange`, `onCartClick`, `onPageChange` et `onClose`.
 Expliquer en 2-3 phrases le rôle de `useState` et pourquoi React nécessite ce
 hook plutôt qu'une simple variable JavaScript.
 
-<!-- RÉPONSE Q1.1 -->
+Le hook `useState` permet de déclarer une variable d'état dans un composant fonctionnel, ce qui permet à React de conserver cette valeur entre les rendus. Contrairement à une variable JavaScript classique qui est réinitialisée à chaque exécution de la fonction du composant, `useState` assure la persistance des données et déclenche automatiquement un nouveau rendu de l'interface utilisateur lorsque la valeur est mise à jour via sa fonction de modification.
 
 ---
 
@@ -71,8 +71,9 @@ hook plutôt qu'une simple variable JavaScript.
 Coller ici l'extrait de code correspondant aux trois déclarations d'état dans `App.jsx`.
 
 ```jsx
-// RÉPONSE Q1.2 — vos trois useState ici
-
+const [searchQuery, setSearchQuery] = useState('')
+const [isCartOpen, setIsCartOpen] = useState(false)
+const [currentPage, setCurrentPage] = useState(1)
 ```
 
 ---
