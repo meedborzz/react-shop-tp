@@ -158,7 +158,7 @@ Implémenter `useProducts(searchQuery, page)` qui récupère les produits depuis
 Expliquer pourquoi on ne peut pas placer un `fetch()` directement dans le corps
 du composant (ou du hook). Quel problème cela provoquerait-il ?
 
-<!-- RÉPONSE Q3.1 -->
+On ne peut pas placer un `fetch()` directement dans le corps du composant car cela provoquerait un appel réseau à chaque rendu du composant. Étant donné que la mise à jour de l'état (suite au fetch) déclenche un nouveau rendu, cela créerait une boucle infinie de requêtes. `useEffect` permet de synchroniser l'appel réseau avec des changements spécifiques (dépendances) et de l'exécuter de manière contrôlée.
 
 ---
 
@@ -167,15 +167,40 @@ du composant (ou du hook). Quel problème cela provoquerait-il ?
 Que se passerait-il si ce tableau était vide `[]` ?  
 Et si on l'omettait complètement ?
 
-<!-- RÉPONSE Q3.2 -->
+Le tableau de dépendances `[searchQuery, page]` indique à React de n'exécuter l'effet que lorsque l'une de ces deux valeurs change. Si le tableau était vide `[]`, l'effet ne s'exécuterait qu'une seule fois au montage du composant. Si on l'omettait complètement, l'effet s'exécuterait après chaque rendu du composant, risquant ainsi de provoquer des boucles infinies.
 
 ---
 
 ### Q3.3 — Montrer votre implémentation du `useEffect` dans `useProducts`
 
 ```js
-// RÉPONSE Q3.3 — votre useEffect ici
+useEffect(() => {
+  const fetchData = async () => {
+    setLoading(true)
+    setError(null)
+    
+    const skip = (page - 1) * PAGE_SIZE
+    const url = searchQuery
+      ? `${BASE_URL}/search?q=${searchQuery}&limit=${PAGE_SIZE}&skip=${skip}`
+      : `${BASE_URL}?limit=${PAGE_SIZE}&skip=${skip}`
 
+    try {
+      const response = await fetch(url)
+      if (!response.ok) {
+        throw new Error('Erreur lors du chargement des produits')
+      }
+      const data = await response.json()
+      setProducts(data.products)
+      setTotal(data.total)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  fetchData()
+}, [searchQuery, page])
 ```
 
 ---
