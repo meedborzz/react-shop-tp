@@ -5,64 +5,51 @@ import { useCartContext } from '../../context/CartContext.jsx'
 
 /**
  * ProductList — grille de produits avec pagination.
- *
- * Props :
- *   searchQuery  : string   — requête de recherche (débouncée)
- *   currentPage  : number   — page courante (1-based)
- *   onPageChange : function — appelée avec le nouveau numéro de page
  */
 export default function ProductList({ searchQuery, currentPage, onPageChange }) {
-  // =============================================================
-  // TODO Étape 3 — useEffect (via useProducts)
   const { products, total, loading, error } = useProducts(searchQuery, currentPage)
+  const { addToCart, showToast } = useCartContext()
 
-  // =============================================================
-  // TODO Étape 6 — useContext
-  // Remplacer la ligne ci-dessous par :
-  //   const { addToCart } = useCartContext()
-  // =============================================================
-  const { addToCart } = useCartContext()
+  const handleAddToCart = (product) => {
+    addToCart(product)
+    showToast(`${product.title} added to cart!`)
+  }
 
   const totalPages = Math.ceil(total / PAGE_SIZE)
 
   if (loading) {
     return (
-      <div className="text-center py-5">
-        <div className="spinner-border text-primary" role="status">
-          <span className="visually-hidden">Chargement...</span>
-        </div>
+      <div className="d-flex flex-wrap gap-4 justify-content-center py-5">
+        {[...Array(8)].map((_, i) => (
+          <div key={i} className="glass-card skeleton" style={{ width: '280px', height: '380px', borderRadius: '24px' }}></div>
+        ))}
       </div>
     )
   }
 
   if (error) {
-    return <div className="alert alert-danger">{error}</div>
+    return (
+      <div className="alert glass-panel text-danger border-danger p-4 text-center mx-auto mt-5" style={{ maxWidth: '500px', borderRadius: '20px' }}>
+        <i className="bi bi-exclamation-triangle fs-1 d-block mb-2"></i>
+        {error}
+      </div>
+    )
   }
 
   return (
-    <div>
+    <div className="animate-fade-in">
       {products.length === 0 ? (
-        <div className="text-center py-5 text-muted">
-          <i className="bi bi-search fs-1 d-block mb-2"></i>
-          Aucun produit trouvé.
+        <div className="text-center py-5 text-muted glass-panel mx-auto mt-5" style={{ maxWidth: '400px', borderRadius: '24px' }}>
+          <i className="bi bi-search fs-1 d-block mb-3 opacity-50"></i>
+          <h5 className="fw-bold">No products found</h5>
+          <p className="small">Try adjusting your search query.</p>
         </div>
       ) : (
         <>
-          {/* =============================================================
-              TODO Étape 2
-              Remplacer le texte ci-dessous par la grille de ProductCard :
-                <div className="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
-                  {products.map(product => (
-                    <div key={product.id} className="col">
-                      <ProductCard product={product} onAddToCart={addToCart} />
-                    </div>
-                  ))}
-                </div>
-              ============================================================= */}
-          <div className="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+          <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 px-2">
             {products.map(product => (
               <div key={product.id} className="col">
-                <ProductCard product={product} onAddToCart={addToCart} />
+                <ProductCard product={product} onAddToCart={handleAddToCart} />
               </div>
             ))}
           </div>

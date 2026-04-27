@@ -6,24 +6,30 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-dark text-light py-3 mt-auto">
-      <div className="container text-center small">
-        <p className="mb-1">
-          <i className="bi bi-shop me-1"></i>
-          <strong>React Shop</strong> — TP Hooks React
-        </p>
-        <p className="text-secondary mb-0">
-          Données fournies par{' '}
-          <a
-            href="https://dummyjson.com"
-            target="_blank"
-            rel="noreferrer"
-            className="text-secondary"
-          >
-            dummyjson.com
-          </a>{' '}
-          · {year}
-        </p>
+    <footer className="glass-panel py-5 mt-5" style={{ borderRadius: '40px 40px 0 0' }}>
+      <div className="container">
+        <div className="row align-items-center gap-4">
+          <div className="col-md-6 text-center text-md-start">
+            <h5 className="fw-bold mb-1">ReactShop</h5>
+            <p className="text-muted small mb-0">Mastering React Hooks with style.</p>
+          </div>
+          <div className="col-md-6 text-center text-md-end">
+            <p className="text-muted small mb-1">
+              Data powered by{' '}
+              <a
+                href="https://dummyjson.com"
+                target="_blank"
+                rel="noreferrer"
+                className="text-primary text-decoration-none fw-medium"
+              >
+                dummyjson.com
+              </a>
+            </p>
+            <p className="text-muted x-small mb-0">
+              © {year} — Pedagogical Project
+            </p>
+          </div>
+        </div>
       </div>
     </footer>
   )

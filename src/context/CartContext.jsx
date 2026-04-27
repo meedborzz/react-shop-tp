@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react'
+import { createContext, useContext, useState, useCallback } from 'react'
 import { useCart } from '../hooks/useCart.js'
 
 // =============================================================
@@ -15,11 +15,33 @@ export function CartProvider({ children }) {
   // puis passer cart comme valeur du Provider :
   //   <CartContext.Provider value={cart}>
   // =============================================================
-  const cart = useCart()
+  const cartData = useCart()
+  const [toasts, setToasts] = useState([])
+
+  const showToast = useCallback((message) => {
+    const id = Date.now()
+    setToasts(prev => [...prev, { id, message }])
+    setTimeout(() => {
+      setToasts(prev => prev.filter(t => t.id !== id))
+    }, 3000)
+  }, [])
+
+  const value = {
+    ...cartData,
+    showToast
+  }
 
   return (
-    <CartContext.Provider value={cart}>
+    <CartContext.Provider value={value}>
       {children}
+      <div className="toast-container">
+        {toasts.map(t => (
+          <div key={t.id} className="toast-item">
+            <i className="bi bi-check2-circle fs-5"></i>
+            <span>{t.message}</span>
+          </div>
+        ))}
+      </div>
     </CartContext.Provider>
   )
 }

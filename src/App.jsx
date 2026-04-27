@@ -20,7 +20,11 @@ export default function App() {
   const debouncedQuery = useDebounce(searchQuery, 400)
 
   return (
-    <div className="d-flex flex-column min-vh-100">
+    <div className="d-flex flex-column min-vh-100 position-relative overflow-hidden">
+      {/* Decorative Auras */}
+      <div className="position-absolute top-0 start-0 translate-middle" style={{ width: '600px', height: '600px', background: 'radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, transparent 70%)', zIndex: -1 }}></div>
+      <div className="position-absolute bottom-0 end-0 translate-middle-y" style={{ width: '800px', height: '800px', background: 'radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, transparent 70%)', zIndex: -1 }}></div>
+
       <NavBar
         searchQuery={searchQuery}
         onSearchChange={(_value) => {

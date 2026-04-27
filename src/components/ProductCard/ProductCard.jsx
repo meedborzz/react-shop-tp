@@ -12,32 +12,37 @@ export default function ProductCard({ product, onAddToCart }) {
   const { title, price, thumbnail, rating } = product
 
   return (
-    <div className="card h-100 shadow-sm">
-      <img
-        src={thumbnail}
-        className="card-img-top"
-        alt={title}
-        style={{ height: 200, objectFit: 'cover' }}
-      />
-      <div className="card-body d-flex flex-column">
-        <h6 className="card-title">{title}</h6>
-        <p className="text-muted small mb-1">
-          <i className="bi bi-star-fill text-warning me-1"></i>
-          {rating}
-        </p>
-        <p className="fw-bold mt-auto mb-2">{price.toFixed(2)} $</p>
-
-        {/* =============================================================
-            TODO Étape 2
-            Relier le onClick du bouton à onAddToCart :
-              onClick={() => onAddToCart(product)}
-            ============================================================= */}
-        <button
-          className="btn btn-primary btn-sm"
-          onClick={() => onAddToCart(product)}
-        >
-          <i className="bi bi-cart-plus me-1"></i>Ajouter au panier
-        </button>
+    <div className="card h-100 product-card shadow-sm border-0 animate-fade-in">
+      <div className="position-relative overflow-hidden" style={{ height: 220 }}>
+        <img
+          src={thumbnail}
+          className="card-img-top h-100 w-100"
+          alt={title}
+          style={{ objectFit: 'cover' }}
+        />
+        <div className="position-absolute top-0 end-0 m-2">
+          <span className="badge bg-white text-dark shadow-sm d-flex align-items-center gap-1" style={{ borderRadius: '10px' }}>
+            <i className="bi bi-star-fill text-warning"></i>
+            {rating}
+          </span>
+        </div>
+      </div>
+      <div className="card-body d-flex flex-column p-4">
+        <h6 className="card-title fw-bold mb-2 text-truncate" title={title}>{title}</h6>
+        <div className="d-flex justify-content-between align-items-end mt-auto">
+          <div>
+            <p className="text-muted small mb-0">Price</p>
+            <p className="fw-bold fs-5 mb-0 text-primary">{price.toFixed(2)} $</p>
+          </div>
+          <button
+            className="btn btn-primary shadow-sm"
+            onClick={() => onAddToCart(product)}
+            style={{ borderRadius: '12px', width: '45px', height: '45px', padding: 0 }}
+            title="Add to cart"
+          >
+            <i className="bi bi-plus-lg fs-5"></i>
+          </button>
+        </div>
       </div>
     </div>
   )
